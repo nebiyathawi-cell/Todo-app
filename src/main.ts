@@ -174,3 +174,12 @@ filterButtons.forEach((button) => {
     }
   });
 });
+const clearCompletedButton =
+  document.querySelector<HTMLButtonElement>("#clear-completed");
+
+clearCompletedButton?.addEventListener("click", () => {
+  todos = todos.filter((todo) => !todo.completed);
+
+  saveTodos(todos);
+  renderTodos();
+});
