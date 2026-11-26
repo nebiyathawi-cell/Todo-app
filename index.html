@@ -11,51 +11,44 @@
 
     <title>Todo App</title>
 
-    <!-- Google Fonts -->
     <link
       href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
 
   <body class="min-h-screen bg-[#fafafa] font-[Josefin_Sans] dark:bg-[#161722]">
-    <!-- Background -->
     <header
       id="background-header"
       class="h-52 bg-cover bg-center bg-no-repeat md:h-72"
     ></header>
 
     <main class="relative mx-auto -mt-36 w-[90%] max-w-xl md:-mt-48">
-      <!-- Heading -->
       <section class="mb-8 flex items-center justify-between">
-        <h1
-          class="text-3xl font-bold tracking-[0.4em] text-gray-400 md:text-4xl"
-        >
+        <h1 class="text-3xl font-bold tracking-[0.4em] text-white md:text-4xl">
           TODO
         </h1>
 
         <button
           id="theme-toggle"
           type="button"
-          aria-label="Switch theme"
+          aria-label="Toggle theme"
           class="cursor-pointer"
         >
           <img
             id="theme-icon"
-            src="./images/icon-moon.svg"
+            src="/images/icon-moon.svg"
             alt="moon"
             class="h-6 w-6"
           />
         </button>
       </section>
 
-      <!-- Add Todo -->
       <form
         id="todo-form"
-        class="mb-5 flex items-center gap-4 rounded-md bg-white p-5 shadow-sm dark:bg-[#25273c]"
+        class="mb-5 flex items-center gap-4 rounded-md bg-white p-5 shadow-sm transition-colors dark:bg-[#25273c]"
       >
         <span
           class="h-5 w-5 shrink-0 rounded-full border border-gray-300 dark:border-gray-600"
@@ -68,42 +61,46 @@
           placeholder="Create a new todo..."
           autocomplete="off"
           aria-label="Create a new todo"
-          class="w-full bg-transparent text-sm text-gray-700 outline-none placeholder:text-gray-400 dark:text-white"
+          class="w-full bg-transparent text-sm outline-none placeholder:text-gray-400"
         />
       </form>
 
-      <!-- Todo List -->
       <section
-        class="overflow-hidden rounded-md bg-white shadow-lg dark:bg-[#25273c]"
+        id="todo-card"
+        class="overflow-hidden rounded-md bg-white shadow-lg transition-colors dark:bg-[#25273c]"
       >
-        <ul id="todo-list" aria-label="Todo list">
-          <!-- TypeScript renders todos here -->
-        </ul>
+        <ul id="todo-list" aria-label="Todo list"></ul>
 
-        <!-- Footer -->
         <footer
           class="flex items-center justify-between p-4 text-xs text-gray-400"
         >
           <span> <span id="items-left">0</span> items left </span>
 
-          <!-- Desktop Filters -->
           <nav
             class="hidden items-center gap-4 font-bold sm:flex"
             aria-label="Todo filters"
           >
             <button
               type="button"
-              class="filter-button text-blue-500"
+              class="filter-button text-gray-400 transition-colors"
               data-filter="all"
             >
               All
             </button>
 
-            <button type="button" class="filter-button" data-filter="active">
+            <button
+              type="button"
+              class="filter-button text-gray-400 transition-colors"
+              data-filter="active"
+            >
               Active
             </button>
 
-            <button type="button" class="filter-button" data-filter="completed">
+            <button
+              type="button"
+              class="filter-button text-gray-400 transition-colors"
+              data-filter="completed"
+            >
               Completed
             </button>
           </nav>
@@ -111,14 +108,13 @@
           <button
             id="clear-completed"
             type="button"
-            class="hover:text-gray-700 dark:hover:text-white"
+            class="hover:text-blue-700 dark:hover:text-white text-gray-400 transition-colors"
           >
             Clear Completed
           </button>
         </footer>
       </section>
 
-      <!-- Mobile Filters -->
       <nav
         class="mt-5 flex justify-center gap-6 rounded-md bg-white p-5 text-sm font-bold text-gray-400 shadow-sm sm:hidden dark:bg-[#25273c]"
         aria-label="Mobile todo filters"
@@ -140,14 +136,11 @@
         </button>
       </nav>
 
-      <!-- Instructions -->
       <p class="mt-12 text-center text-sm text-gray-400">
         Drag and drop to reorder list
       </p>
     </main>
 
-    <!-- TypeScript -->
     <script type="module" src="/src/main.ts"></script>
-    
   </body>
 </html>

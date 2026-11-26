@@ -1,4 +1,5 @@
-import type { Todo, FilterType } from "./types/todo";
+import "./style.css";
+import type { Todo, FilterType, ThemeType } from "./types/todo";
 
 import { getTodos, saveTodos } from "./utils/storage";
 
@@ -40,9 +41,13 @@ function renderTodos(): void {
         class="h-5 w-5 shrink-0 rounded-full border border-gray-300"
       ></button>
 
-      <span class="${todo.completed ? "text-gray-400 line-through" : ""}">
-        ${escapeHTML(todo.text)}
-      </span>
+      <span class="${
+  todo.completed
+    ? "text-gray-400 line-through"
+    : "text-gray-400 dark:text-white"
+}">
+  ${escapeHTML(todo.text)}
+</span>
 
       <button
         type="button"
@@ -71,6 +76,7 @@ function renderTodos(): void {
   const activeCount = todos.filter((todo) => !todo.completed).length;
 
   itemsLeft.textContent = `${activeCount} items left`;
+  updateFilterButtons();
 }
 
 function escapeHTML(value: string): string {
@@ -157,23 +163,32 @@ function deleteTodo(id: number): void {
   saveTodos(todos);
   renderTodos();
 }
+
 const filterButtons =
   document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+
+// Keep this function outside the forEach loop
+function updateFilterButtons(): void {
+  filterButtons.forEach((button) => {
+    const isSelected = button.dataset.filter === currentFilter;
+
+    button.classList.toggle("text-blue-500", isSelected);
+    button.classList.toggle("text-gray-400", !isSelected);
+  });
+}
+
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const filter = button.dataset.filter;
 
-    if (
-      filter === "all" ||
-      filter === "active" ||
-      filter === "completed"
-    ) {
+    if (filter === "all" || filter === "active" || filter === "completed") {
       currentFilter = filter;
       renderTodos();
     }
   });
 });
+
 const clearCompletedButton =
   document.querySelector<HTMLButtonElement>("#clear-completed");
 
@@ -183,3 +198,27 @@ clearCompletedButton?.addEventListener("click", () => {
   saveTodos(todos);
   renderTodos();
 });
+const savedTheme = localStorage.getItem("theme");
+
+let currentTheme: ThemeType = savedTheme === "dark" ? "dark" : "light";
+
+const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
+
+const themeIcon = document.querySelector<HTMLImageElement>("#theme-icon");
+
+function applyTheme(): void {
+  document.documentElement.classList.toggle("dark", currentTheme === "dark");
+  if (themeIcon) {
+    themeIcon.src =
+      currentTheme === "dark"
+        ? "/images/icon-sun.svg"
+        : "/images/icon-moon.svg";
+  }
+  localStorage.setItem("theme", currentTheme);
+}
+themeToggle?.addEventListener("click", () => {
+  currentTheme = currentTheme === "light" ? "dark" : "light";
+  applyTheme();
+});
+applyTheme();
+renderTodos();
