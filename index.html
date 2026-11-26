@@ -1,36 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Todo app</title>
+    <meta
+      name="description"
+      content="Manage your daily tasks with a simple todo application."
+    />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <title>Todo App</title>
 
-  Todo
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Add dynamic number --> items left
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
 
-  All
-  Active 
-  Completed
+  <body class="min-h-screen bg-[#fafafa] font-[Josefin_Sans] dark:bg-[#161722]">
+    <!-- Background -->
+    <header
+      id="background-header"
+      class="h-52 bg-cover bg-center bg-no-repeat md:h-72"
+    ></header>
 
-  Clear Completed
+    <main class="relative mx-auto -mt-36 w-[90%] max-w-xl md:-mt-48">
+      <!-- Heading -->
+      <section class="mb-8 flex items-center justify-between">
+        <h1
+          class="text-3xl font-bold tracking-[0.4em] text-gray-400 md:text-4xl"
+        >
+          TODO
+        </h1>
 
-  Drag and drop to reorder list
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch theme"
+          class="cursor-pointer"
+        >
+          <img
+            id="theme-icon"
+            src="./images/icon-moon.svg"
+            alt="moon"
+            class="h-6 w-6"
+          />
+        </button>
+      </section>
 
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+      <!-- Add Todo -->
+      <form
+        id="todo-form"
+        class="mb-5 flex items-center gap-4 rounded-md bg-white p-5 shadow-sm dark:bg-[#25273c]"
+      >
+        <span
+          class="h-5 w-5 shrink-0 rounded-full border border-gray-300 dark:border-gray-600"
+        ></span>
+
+        <input
+          id="todo-input"
+          name="todo"
+          type="text"
+          placeholder="Create a new todo..."
+          autocomplete="off"
+          aria-label="Create a new todo"
+          class="w-full bg-transparent text-sm text-gray-700 outline-none placeholder:text-gray-400 dark:text-white"
+        />
+      </form>
+
+      <!-- Todo List -->
+      <section
+        class="overflow-hidden rounded-md bg-white shadow-lg dark:bg-[#25273c]"
+      >
+        <ul id="todo-list" aria-label="Todo list">
+          <!-- TypeScript renders todos here -->
+        </ul>
+
+        <!-- Footer -->
+        <footer
+          class="flex items-center justify-between p-4 text-xs text-gray-400"
+        >
+          <span> <span id="items-left">0</span> items left </span>
+
+          <!-- Desktop Filters -->
+          <nav
+            class="hidden items-center gap-4 font-bold sm:flex"
+            aria-label="Todo filters"
+          >
+            <button
+              type="button"
+              class="filter-button text-blue-500"
+              data-filter="all"
+            >
+              All
+            </button>
+
+            <button type="button" class="filter-button" data-filter="active">
+              Active
+            </button>
+
+            <button type="button" class="filter-button" data-filter="completed">
+              Completed
+            </button>
+          </nav>
+
+          <button
+            id="clear-completed"
+            type="button"
+            class="hover:text-gray-700 dark:hover:text-white"
+          >
+            Clear Completed
+          </button>
+        </footer>
+      </section>
+
+      <!-- Mobile Filters -->
+      <nav
+        class="mt-5 flex justify-center gap-6 rounded-md bg-white p-5 text-sm font-bold text-gray-400 shadow-sm sm:hidden dark:bg-[#25273c]"
+        aria-label="Mobile todo filters"
+      >
+        <button
+          type="button"
+          class="filter-button text-blue-500"
+          data-filter="all"
+        >
+          All
+        </button>
+
+        <button type="button" class="filter-button" data-filter="active">
+          Active
+        </button>
+
+        <button type="button" class="filter-button" data-filter="completed">
+          Completed
+        </button>
+      </nav>
+
+      <!-- Instructions -->
+      <p class="mt-12 text-center text-sm text-gray-400">
+        Drag and drop to reorder list
+      </p>
+    </main>
+
+    <!-- TypeScript -->
+    <script type="module" src="/src/main.ts"></script>
+    
+  </body>
 </html>
