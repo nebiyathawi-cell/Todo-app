@@ -36,7 +36,7 @@ To run this project locally:
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/nebiyathawi-cell/Todo-app
 ```
 
 ### 2. Navigate to the project directory

@@ -5,15 +5,14 @@ import { getTodos, saveTodos } from "./utils/storage";
 
 let todos: Todo[] = getTodos();
 
-let currentFilter: FilterType = "all";
 const todoList = document.querySelector<HTMLUListElement>("#todo-list");
 const itemsLeft = document.querySelector<HTMLElement>("#items-left");
-
+const todoForm = document.querySelector<HTMLFormElement>("#todo-form");
+const todoInput = document.querySelector<HTMLInputElement>("#todo-input");
+ let currentFilter: FilterType = "all";
 function renderTodos(): void {
   if (!todoList || !itemsLeft) return;
-
-  todoList.innerHTML = "";
-
+ todoList.innerHTML = "";
   const filteredTodos = todos.filter((todo) => {
     if (currentFilter === "active") {
       return !todo.completed;
@@ -22,7 +21,7 @@ function renderTodos(): void {
     if (currentFilter === "completed") {
       return todo.completed;
     }
-
+ 
     return true;
   });
 
@@ -42,10 +41,10 @@ function renderTodos(): void {
       ></button>
 
       <span class="${
-  todo.completed
-    ? "text-gray-400 line-through"
-    : "text-gray-400 dark:text-white"
-}">
+        todo.completed
+          ? "text-gray-400 line-through"
+          : "text-gray-400 dark:text-white"
+      }">
   ${escapeHTML(todo.text)}
 </span>
 
@@ -93,20 +92,21 @@ function escapeHTML(value: string): string {
   });
 }
 
-const todoForm = document.querySelector<HTMLFormElement>("#todo-form");
-const todoInput = document.querySelector<HTMLInputElement>("#todo-input");
-
 function addTodo(text: string): void {
+  const cleanText = text.trim();
+
+  if (cleanText === "") {
+    return;
+  }
+
   const newTodo: Todo = {
     id: Date.now(),
-    text: text,
+    text: cleanText,
     completed: false,
   };
 
   todos.push(newTodo);
-
   saveTodos(todos);
-
   renderTodos();
 }
 todoForm?.addEventListener("submit", (event: SubmitEvent) => {
@@ -167,7 +167,6 @@ function deleteTodo(id: number): void {
 const filterButtons =
   document.querySelectorAll<HTMLButtonElement>("[data-filter]");
 
-// Keep this function outside the forEach loop
 function updateFilterButtons(): void {
   filterButtons.forEach((button) => {
     const isSelected = button.dataset.filter === currentFilter;
@@ -176,7 +175,6 @@ function updateFilterButtons(): void {
     button.classList.toggle("text-gray-400", !isSelected);
   });
 }
-
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
