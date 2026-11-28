@@ -1,3 +1,4 @@
+@custom-variant dark (&:where(.dark, .dark *));
 :root {
   font-family: "Josefin Sans", sans-serif;
   font-synthesis: none;
@@ -20,6 +21,7 @@ body {
 html.dark body {
   background-color: #161722;
 }
+
 
 #background-header {
   background-image: url("/images/bg-desktop-light.jpg");
@@ -72,4 +74,25 @@ html.dark #todo-input {
 
 html.dark #todo-input::placeholder {
   color: #9ca3af;
+}
+.dark-text {
+  color: white;
+}
+
+html.dark .dark-text {
+  color: white;
+}
+.todo-text {
+  color: #797c7f;
+}
+
+html.dark .todo-text {
+  color: rgb(227, 217, 217);
+}
+.todo-item {
+  border-color: #e5e7eb;
+}
+
+html.dark .todo-item {
+  border-color: #374151;
 }

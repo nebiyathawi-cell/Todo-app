@@ -29,7 +29,7 @@ function renderTodos(): void {
     const li = document.createElement("li");
 
     li.className =
-      "flex items-center gap-4 border-b border-gray-200 p-5 dark:border-gray-700";
+      "flex items-center gap-4 border-b border-gray-200 p-5 todo-item"
 
     li.innerHTML = `
       <button
@@ -37,13 +37,13 @@ function renderTodos(): void {
         data-action="toggle"
         data-id="${todo.id}"
         aria-label="Mark ${todo.text} as ${todo.completed ? "active" : "completed"}"
-        class="h-5 w-5 shrink-0 rounded-full border border-gray-300"
+        class="h-5 w-5 shrink-0 rounded-full border border-gray-700"
       ></button>
 
       <span class="${
         todo.completed
-          ? "text-gray-400 line-through"
-          : "text-gray-400 dark:text-white"
+          ? "text-gray-300 line-through"
+          : "todo-text"
       }">
   ${escapeHTML(todo.text)}
 </span>
@@ -100,7 +100,7 @@ function addTodo(text: string): void {
   }
 
   const newTodo: Todo = {
-    id: Date.now(),
+    id: Date.now(), 
     text: cleanText,
     completed: false,
   };
@@ -218,5 +218,20 @@ themeToggle?.addEventListener("click", () => {
   currentTheme = currentTheme === "light" ? "dark" : "light";
   applyTheme();
 });
+
+
+function updatePlaceholder(): void {
+  if (!todoInput) return;
+
+  if (window.innerWidth <= 600) {
+    todoInput.placeholder = "Create a todo...";
+  } else {
+    todoInput.placeholder = "Currently typing |";
+  }
+}
+
+window.addEventListener("resize", updatePlaceholder);
+
+updatePlaceholder();
 applyTheme();
 renderTodos();
