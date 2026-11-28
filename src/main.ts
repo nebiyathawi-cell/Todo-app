@@ -9,10 +9,10 @@ const todoList = document.querySelector<HTMLUListElement>("#todo-list");
 const itemsLeft = document.querySelector<HTMLElement>("#items-left");
 const todoForm = document.querySelector<HTMLFormElement>("#todo-form");
 const todoInput = document.querySelector<HTMLInputElement>("#todo-input");
- let currentFilter: FilterType = "all";
+let currentFilter: FilterType = "all";
 function renderTodos(): void {
   if (!todoList || !itemsLeft) return;
- todoList.innerHTML = "";
+  todoList.innerHTML = "";
   const filteredTodos = todos.filter((todo) => {
     if (currentFilter === "active") {
       return !todo.completed;
@@ -21,7 +21,7 @@ function renderTodos(): void {
     if (currentFilter === "completed") {
       return todo.completed;
     }
- 
+
     return true;
   });
 
@@ -29,34 +29,34 @@ function renderTodos(): void {
     const li = document.createElement("li");
 
     li.className =
-      "flex items-center gap-4 border-b border-gray-200 p-5 todo-item"
+      "flex items-center gap-4 border-b border-gray-200 p-5 todo-item";
 
     li.innerHTML = `
       <button
-        type="button"
-        data-action="toggle"
-        data-id="${todo.id}"
-        aria-label="Mark ${todo.text} as ${todo.completed ? "active" : "completed"}"
-        class="h-5 w-5 shrink-0 rounded-full border border-gray-700"
-      ></button>
+  type="button"
+  data-action="toggle"
+  data-id="${todo.id}"
+  aria-label="Mark ${escapeHTML(todo.text)} as ${todo.completed ? "active" : "completed"}"
+  class="h-5 w-5 shrink-0 rounded-full border border-gray-700 flex items-center justify-center"
+>
+  ${todo.completed ? '<img src="/images/icon-check.svg" alt="" />' : ""}
+</button>
 
       <span class="${
-        todo.completed
-          ? "text-gray-300 line-through"
-          : "todo-text"
+        todo.completed ? "text-gray-300 line-through" : "todo-text"
       }">
   ${escapeHTML(todo.text)}
 </span>
 
       <button
-        type="button"
-        data-action="delete"
-        data-id="${todo.id}"
-        aria-label="Delete ${escapeHTML(todo.text)}"
-        class="ml-auto text-gray-400 hover:text-red-500"
-      >
-        ✕
-      </button>
+  type="button"
+  data-action="delete"
+  data-id="${todo.id}"
+  aria-label="Delete ${escapeHTML(todo.text)}"
+  class="ml-auto text-gray-400 hover:text-red-500"
+>
+  <img src="/images/icon-cross.svg" alt="" />
+</button>
     `;
 
     if (todo.completed) {
@@ -67,6 +67,7 @@ function renderTodos(): void {
         "from-blue-400",
         "to-purple-500",
       );
+      
     }
 
     todoList.appendChild(li);
@@ -100,7 +101,7 @@ function addTodo(text: string): void {
   }
 
   const newTodo: Todo = {
-    id: Date.now(), 
+    id: Date.now(),
     text: cleanText,
     completed: false,
   };
@@ -218,7 +219,6 @@ themeToggle?.addEventListener("click", () => {
   currentTheme = currentTheme === "light" ? "dark" : "light";
   applyTheme();
 });
-
 
 function updatePlaceholder(): void {
   if (!todoInput) return;

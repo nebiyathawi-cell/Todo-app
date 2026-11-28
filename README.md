@@ -2,7 +2,7 @@
 
 # Todo App
 
-![Todo App Preview](./Screenshot%20(85).png)
+![Todo App Preview](./Screenshot%20(92).png)
 
 A responsive Todo application built with **Vanilla TypeScript**, **Vite**, and **Tailwind CSS**. This project helps users organize daily tasks with a clean interface and simple task management features.
 
