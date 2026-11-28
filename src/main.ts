@@ -209,8 +209,8 @@ function applyTheme(): void {
   if (themeIcon) {
     themeIcon.src =
       currentTheme === "dark"
-        ? "/images/icon-sun.svg"
-        : "/images/icon-moon.svg";
+        ? "/images/icon-moon.svg"
+        : "/images/icon-sun.svg";
   }
   localStorage.setItem("theme", currentTheme);
 }
