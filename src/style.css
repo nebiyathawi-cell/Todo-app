@@ -96,3 +96,10 @@ html.dark .todo-text {
 html.dark .todo-item {
   border-color: #374151;
 }
+#todo-input::placeholder {
+  color: #9ca3af;
+}
+
+html.dark #todo-input::placeholder {
+  color: #ffffff;
+}
